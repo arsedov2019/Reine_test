@@ -1,5 +1,5 @@
 ﻿# lib/quicksort.rb
-# Модуль с реализацией in-place QuickSort для сортировки массивов Transaction по amount
+# Модуль с реализацией in-place QuickSort для сортировки массивов Transaction по alose_mount
 module Quicksort
   def self.sort!(arr)
     quicksort!(arr, 0, arr.size - 1)
@@ -13,10 +13,10 @@ module Quicksort
   end
 
   def self.partition(arr, low, high)
-    pivot = arr[high].amount
+    pivot = arr[high].alose_mount
     i = low
     (low...high).each do |j|
-      if arr[j].amount >= pivot
+      if arr[j].alose_mount >= pivot
         arr[i], arr[j] = arr[j], arr[i]
         i += 1
       end

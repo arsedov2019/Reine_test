@@ -22,7 +22,7 @@ class ExternalSorter
     chunks.each do |f|
       if (line = f.gets)
         txn = Transaction.parse(line)
-        heap.push([-txn.amount, txn, f])
+        heap.push([-txn.alose_mount, txn, f])
       end
     end
 
@@ -32,7 +32,7 @@ class ExternalSorter
         out.puts(txn.to_s)
         if (line = f.gets)
           next_txn = Transaction.parse(line)
-          heap.push([-next_txn.amount, next_txn, f])
+          heap.push([-next_txn.alose_mount, next_txn, f])
         end
       end
     end

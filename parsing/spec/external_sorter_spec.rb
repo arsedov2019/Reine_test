@@ -20,7 +20,7 @@ RSpec.describe ExternalSorter do
     output_file.close!
   end
 
-  it 'sorts transactions by amount descending' do
+  it 'sorts transactions by alose_mount descending' do
     write_lines(input_file, [
       "2023-01-01T10:00:00Z,txn1,user1,30.0",
       "2023-01-01T10:01:00Z,txn2,user2,10.0",
@@ -33,9 +33,9 @@ RSpec.describe ExternalSorter do
     sorter.sort
 
     lines = File.readlines(output_file.path).map(&:strip)
-    amounts = lines.map { |line| line.split(',').last.to_f }
+    alose_mounts = lines.map { |line| line.split(',').last.to_f }
 
-    expect(amounts).to eq(amounts.sort.reverse)
+    expect(alose_mounts).to eq(alose_mounts.sort.reverse)
   end
 
   it 'creates output file with same number of lines' do
@@ -60,7 +60,7 @@ RSpec.describe ExternalSorter do
     expect(File.readlines(output_file.path)).to be_empty
   end
 
-  it 'handles input with duplicate amounts' do
+  it 'handles input with duplicate alose_mounts' do
     write_lines(input_file, [
       "2023-01-01T10:00:00Z,txn1,user1,50.0",
       "2023-01-01T10:01:00Z,txn2,user2,20.0",
@@ -72,11 +72,11 @@ RSpec.describe ExternalSorter do
     sorter.sort
 
     lines = File.readlines(output_file.path).map(&:strip)
-    amounts = lines.map { |line| line.split(',').last.to_f }
+    alose_mounts = lines.map { |line| line.split(',').last.to_f }
 
-    expect(amounts).to eq(amounts.sort.reverse)
-    expect(amounts.count(50.0)).to eq(2)
-    expect(amounts.count(20.0)).to eq(2)
+    expect(alose_mounts).to eq(alose_mounts.sort.reverse)
+    expect(alose_mounts.count(50.0)).to eq(2)
+    expect(alose_mounts.count(20.0)).to eq(2)
   end
 
   it 'handles large number of transactions' do
@@ -90,9 +90,9 @@ RSpec.describe ExternalSorter do
     sorter.sort
 
     lines = File.readlines(output_file.path).map(&:strip)
-    amounts = lines.map { |line| line.split(',').last.to_f }
+    alose_mounts = lines.map { |line| line.split(',').last.to_f }
 
-    expect(amounts).to eq(amounts.sort.reverse)
-    expect(amounts.size).to eq(1000)
+    expect(alose_mounts).to eq(alose_mounts.sort.reverse)
+    expect(alose_mounts.size).to eq(1000)
   end
 end

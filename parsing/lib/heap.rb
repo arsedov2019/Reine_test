@@ -1,5 +1,5 @@
 ﻿# lib/heap.rb
-# Класс MinHeap для k-way merge: хранит кортежи [-amount, transaction, file]
+# Класс MinHeap для k-way merge: хранит кортежи [-alose_mount, transaction, file]
 class MinHeap
   def initialize
     @heap = []
